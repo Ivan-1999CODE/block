@@ -724,7 +724,7 @@
 
   <div id="speech-status" class="status" role="status" aria-live="polite"></div>
 
-  <script src="pronunciation-audio.js?v=14"></script>
+  <script src="pronunciation-audio.js?v=20"></script>
   <script src="accent-phonics.js?v=2"></script>
   <script src="word-meanings.js?v=1"></script>
   <script>
@@ -785,7 +785,7 @@
       ]},
       { letter: "L", sounds: [
         { spelling: "l（字首）", ipa: "/l/", words: [["leg", "l"], ["light", "l"], ["lake", "l"], ["leaf", "l"], ["lemon", "l"]] },
-        { spelling: "l（母音後，在字尾或子音前）", ipa: "/ɫ/", words: [["ball", "ll"], ["milk", "l"], ["full", "ll"], ["elk", "l"], ["help", "l"]] },
+        { spelling: "l（母音後，在字尾或子音前）", ipa: "/l/", audioKey: "ɫ", words: [["ball", "ll"], ["milk", "l"], ["full", "ll"], ["elk", "l"], ["help", "l"]] },
         { spelling: "l（不發音）", ipa: "silent", words: [["walk", "l"], ["calm", "l"], ["talk", "l"], ["chalk", "l"], ["half", "l"]] }
       ]},
       { letter: "M", sounds: [
@@ -893,8 +893,7 @@
     }
 
     function updateSoundLabel(button) {
-      const key = soundKey(button);
-      const ipa = window.AccentPhonics.label(key);
+      const ipa = button.dataset.ipa || window.AccentPhonics.label(soundKey(button));
       button.querySelector(".ipa").textContent = ipa;
       button.setAttribute("aria-label", `播放 ${button.dataset.spelling} 的發音 ${ipa}`);
     }
@@ -1006,7 +1005,8 @@
           if (silent) {
             soundButton.setAttribute("aria-label", `說明 ${spelling} 在這些例字中不發音`);
           } else {
-            soundButton.dataset.sound = sound.ipa.slice(1, -1);
+            soundButton.dataset.sound = sound.audioKey || sound.ipa.slice(1, -1);
+            if (sound.audioKey) soundButton.dataset.ipa = sound.ipa;
             if (sound.gbSound) soundButton.dataset.gbSound = sound.gbSound;
             soundButton.dataset.spelling = spelling;
             updateSoundLabel(soundButton);
@@ -1018,8 +1018,8 @@
               showStatus(`${spelling} 在這些例字中不發音，可以點例字聽整個字。`);
               return;
             }
-            const key = soundKey(soundButton);
-            speak("phoneme", key, soundButton, `${spelling} 的發音 ${window.AccentPhonics.label(key)}`);
+            const ipa = soundButton.querySelector(".ipa").textContent;
+            speak("phoneme", soundKey(soundButton), soundButton, `${spelling} 的發音 ${ipa}`);
           });
           row.appendChild(soundButton);
 

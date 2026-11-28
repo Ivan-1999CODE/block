@@ -2,11 +2,21 @@
 
 ## Curious Learning 自然發音錄音
 
-三種口音模式的 `l.mp3` 共用 Curious Learning 的美式英語 `l.WAV`，用於字首 l 的示範。`ɫ.mp3` 沿用原先由澳洲英語 `l.WAV` 取得的錄音，用於 A–Z 總表的母音後 l。`m.mp3`、`n.mp3` 也取自澳洲英語錄音。完整 WAV 檔轉存為 MP3，保留原本速度、音高、音量和時長。[美式英語原始錄音](https://github.com/curiouslearning/ftm-languagepacks/tree/master/USENGLISH/sounds/letters) · [澳洲英語原始錄音](https://github.com/curiouslearning/ftm-languagepacks/tree/master/AUSTRAILIANENGLISH/sounds/letters) · [Curious Learning 的 CC BY 授權說明](https://github.com/curiouslearning/FeedTheMonsterJS#contributing)
+三種口音模式的 `l.mp3` 共用 Curious Learning 的美式英語 `l.WAV`，用於字首 l 的示範。`ɫ.mp3` 沿用原先由澳洲英語 `l.WAV` 取得的錄音，用於 A–Z 總表的母音後 l。完整 WAV 檔轉存為 MP3，保留原本速度、音高、音量和時長。[美式英語原始錄音](https://github.com/curiouslearning/ftm-languagepacks/tree/master/USENGLISH/sounds/letters) · [澳洲英語原始錄音](https://github.com/curiouslearning/ftm-languagepacks/tree/master/AUSTRAILIANENGLISH/sounds/letters) · [Curious Learning 的 CC BY 授權說明](https://github.com/curiouslearning/FeedTheMonsterJS#contributing)
 
 ## FreeReading 短子音錄音
 
 三種口音模式的 `v.mp3` 和 `z.mp3` 取自 FreeReading 的 *Most common letter sounds (audio clips)*，擷取獨立子音示範並保留原速。這些剪輯音檔採用 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 授權。[FreeReading 原始錄音](https://www.freereading.net/wiki/Most_common_letter_sounds_%28audio_clips%29.html) · [使用條款](https://www.freereading.net/wiki/FreeReading%253AGeneral_disclaimer.html)
+
+## 南臺科技大學鼻音示範
+
+三種口音模式共用南臺科技大學應用英語系陳怡真老師在《英語圖解發音動畫學習》的單音錄音。每個音檔擷取一次示範，保留原速，並調整音量、首尾及聲道。校方聲明限學術用途，並要求註明作者及來源。[課程與錄音署名](https://ocw.stust.edu.tw/tc/node/English) · [校方授權聲明](https://ocw.stust.edu.tw/tc/node/declare) · [校方聲明所列的創用 CC 姓名標示 3.0 臺灣條款](https://creativecommons.org/licenses/by/3.0/tw/)
+
+| 遊戲音檔 | 原始課程示範 |
+|---|---|
+| `m.mp3`（/m/） | [英語子音音標 m](https://ocw.stust.edu.tw/tc/node/EN_m) |
+| `n.mp3`（/n/） | [英語子音音標 n](https://ocw.stust.edu.tw/tc/node/EN_n) |
+| `ŋ.mp3`（/ŋ/） | [英語子音音標 ng](https://ocw.stust.edu.tw/tc/node/EN_ng) |
 
 ## Literacy Hub 自然發音錄音
 
