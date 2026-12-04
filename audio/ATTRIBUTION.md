@@ -1,4 +1,4 @@
-# 子音示範錄音來源
+# 發音音檔來源
 
 ## Curious Learning 自然發音錄音
 
@@ -49,3 +49,7 @@
 | /s/ | city 的 c | [Voiceless alveolar sibilant](https://commons.wikimedia.org/wiki/File:Voiceless_alveolar_sibilant.ogg) |
 
 製作時從原始示範擷取子音，調整長度、音量及收尾，再轉成 MP3。原作與上述 3 個衍生音檔均採用 [Creative Commons 姓名標示－相同方式分享 3.0 授權](https://creativecommons.org/licenses/by-sa/3.0/)。
+
+## 美式單字 us
+
+`word/us.mp3` 使用 [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) 的美式 `af_sarah` 聲線重新合成，透過 [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) 明確輸入單音節 `/ʌs/`，調整音量及前後留白後轉為 MP3。原速與遊戲的 0.86 倍速版本均經獨立語音辨識檢查。模型採用 [Apache 2.0 授權](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/LICENSE)。
