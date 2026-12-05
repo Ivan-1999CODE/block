@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>拼磚塊英文拼字大冒險</title>
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <link rel="stylesheet" href="accent-choice.css?v=4">
   <link rel="stylesheet" href="word-focus.css?v=2">
 </head>
@@ -58,7 +58,7 @@
       <p class="game-subtitle">聽聽發音，把正確的字母拼圖拉進雲朵裡吧！</p>
 
       <!-- A–Z 發音總表 -->
-      <a href="alphabet.html?v=11" data-carry-accent class="cross-game-link" style="display:inline-flex;align-items:center;gap:10px;margin:4px auto 12px;padding:12px 24px;background:linear-gradient(135deg,#8e44ad,#6c5ce7);color:#fff;font-weight:700;font-size:1.05rem;text-decoration:none;border-radius:24px;box-shadow:0 4px 0 #51348f;border:2px solid #fff;">
+      <a href="alphabet.html?v=12" data-carry-accent class="cross-game-link" style="display:inline-flex;align-items:center;gap:10px;margin:4px auto 12px;padding:12px 24px;background:linear-gradient(135deg,#8e44ad,#6c5ce7);color:#fff;font-weight:700;font-size:1.05rem;text-decoration:none;border-radius:24px;box-shadow:0 4px 0 #51348f;border:2px solid #fff;">
         🔤 A–Z 發音總表（點例字聽發音）
       </a>
 
@@ -130,7 +130,7 @@
           <div class="cloud-patch"></div>
           <div class="cloud-content">
             <div class="cloud-word-row">
-              <div id="word-container" class="word-display" lang="en"></div>
+              <div id="word-container" class="word-display" lang="en" aria-live="polite" aria-atomic="true"></div>
               <button id="btn-speak" class="btn-speak-cloud" aria-label="聽單字發音">🔊</button>
             </div>
             <span id="game-word-meaning" class="word-meaning"></span>
@@ -287,10 +287,10 @@
     </div>
   </div>
 
-  <script src="pronunciation-audio.js?v=21"></script>
+  <script src="pronunciation-audio.js?v=22"></script>
   <script src="accent-phonics.js?v=2"></script>
   <script src="word-meanings.js?v=1"></script>
-  <script src="game.js?v=10"></script>
+  <script src="game.js?v=11"></script>
   <script src="word-focus.js?v=2"></script>
 </body>
 </html>

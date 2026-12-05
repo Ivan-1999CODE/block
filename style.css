@@ -472,6 +472,14 @@ body:has(#game-screen:not(.hidden)) {
   justify-content: center;
 }
 
+.word-display[data-result="correct"] {
+  color: #146c43;
+}
+
+.word-display[data-result="timeout"] {
+  color: #b42318;
+}
+
 .large-words .word-display {
   font-size: clamp(var(--base-word-size),
     calc((145cqw - 6rem) / var(--question-letters)),

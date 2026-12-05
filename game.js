@@ -52,8 +52,8 @@ const WORD_DATABASE = {
     { word: "octopus", missing: "o", vowel: "o", pattern: "VC", clue: ["", "ctopus"] },
     // u /ʌ/
     { word: "cup", missing: "u", vowel: "u", pattern: "CVC", clue: ["c", "p"] },
-    { word: "sun", missing: "u", vowel: "u", pattern: "CVC", clue: ["s", "n"], homophones: ["son"] },
-    { word: "bus", missing: "u", vowel: "u", pattern: "CVC", clue: ["b", "s"], homophones: ["bas"] },
+    { word: "sun", missing: "u", vowel: "u", pattern: "CVC", clue: ["s", "n"], homophones: ["son"], extraDistractors: ["oo"] },
+    { word: "bus", missing: "u", vowel: "u", pattern: "CVC", clue: ["b", "s"], homophones: ["bas"], extraDistractors: ["oo"] },
     { word: "cut", missing: "u", vowel: "u", pattern: "CVC", clue: ["c", "t"] },
     { word: "mud", missing: "u", vowel: "u", pattern: "CVC", clue: ["m", "d"] },
     { word: "up",  missing: "u", vowel: "u", pattern: "VC",  clue: ["", "p"] },
@@ -81,7 +81,7 @@ const WORD_DATABASE = {
     { word: "whale", missing: "a", vowel: "a", spelling: "a_e", adv: false, clue: ["wh", "le"] },
     { word: "game", missing: "a", vowel: "a", spelling: "a_e", adv: false, clue: ["g", "me"] },
     { word: "eight", missing: "eigh", vowel: "a", spelling: "eigh", adv: true,  clue: ["", "t"], homophones: ["ait"] },
-    { word: "weigh", missing: "eigh", vowel: "a", spelling: "eigh", adv: true,  clue: ["w", ""], homophones: ["way", "wei", "wey"] },
+    { word: "weigh", missing: "eigh", vowel: "a", spelling: "eigh", adv: true,  clue: ["w", ""], homophones: ["way", "wei", "wey"], extraDistractors: ["ee"] },
     { word: "weight", missing: "eigh", vowel: "a", spelling: "eigh", adv: true, clue: ["w", "t"], homophones: ["wait"] },
     { word: "sleigh", missing: "eigh", vowel: "a", spelling: "eigh", adv: true, clue: ["sl", ""], homophones: ["slay", "sley"] },
     { word: "freight", missing: "eigh", vowel: "a", spelling: "eigh", adv: true, clue: ["fr", "t"] },
@@ -454,6 +454,8 @@ const WORD_DATABASE = {
 };
 
 const QUESTIONS_PER_GAME = 10;
+const OPTIONS_PER_QUESTION = 5;
+const ANSWER_REVEAL_MS = 1800;
 
 // ==========================================
 // 自然拼讀發音與教學資料
@@ -1172,6 +1174,7 @@ function loadQuestion() {
 
   // 生成雲朵單字結構
   const wordContainer = document.getElementById("word-container");
+  delete wordContainer.dataset.result;
   wordContainer.style.setProperty("--question-letters", currentQ.word.length);
   document.getElementById("game-word-meaning").textContent = WORD_MEANINGS[currentQ.word];
   wordContainer.innerHTML = `
@@ -1218,15 +1221,20 @@ function generateOptions(question) {
   const container = document.getElementById("options-container");
   container.innerHTML = "";
 
-  const correctAnswer = question.missing;
   const spellings = [...new Set(gamePool.map(word => word.missing))];
-  // 同一題面可能拼出同音字，例如 s□ 配上 ee 或 ea 都唸 /si/。
-  const distractors = spellings.filter(spelling => spelling !== correctAnswer &&
-    !question.homophones?.includes(question.clue[0] + spelling + question.clue[1]));
-  const options = shuffleArray([correctAnswer, ...shuffleArray(distractors).slice(0, 4)]);
+  const options = [question.missing];
+  const usedSpellings = new Set([question.missing.split(" [", 1)[0]]);
+  // 先用章節內的拼法。避開會拼成同音字的選項，並把兩種 th 視為同一種拼法。
+  for (const tile of [...shuffleArray(spellings), ...(question.extraDistractors ?? [])]) {
+    const spelling = tile.split(" [", 1)[0];
+    if (usedSpellings.has(spelling) || question.homophones?.includes(question.clue.join(spelling))) continue;
+    options.push(tile);
+    usedSpellings.add(spelling);
+    if (options.length === OPTIONS_PER_QUESTION) break;
+  }
 
   // 渲染積木
-  options.forEach((letter) => {
+  shuffleArray(options).forEach((letter) => {
     const block = document.createElement("button");
     block.type = "button";
     block.className = "block";
@@ -1238,6 +1246,11 @@ function generateOptions(question) {
 
     container.appendChild(block);
   });
+}
+
+function revealAnswer(question, dropZone, result) {
+  dropZone.textContent = answerLetters(question);
+  dropZone.parentElement.dataset.result = result;
 }
 
 // 處理放置判斷
@@ -1262,7 +1275,7 @@ function handleDrop(letter) {
     createCelebrationBurst();
 
     // 更新 UI 狀態
-    dropZone.textContent = answerLetters(currentQ);
+    revealAnswer(currentQ, dropZone, "correct");
     dropZone.className = "drop-zone correct";
     updateHUD();
 
@@ -1273,7 +1286,7 @@ function handleDrop(letter) {
       comboBadge.classList.add("show");
     }
 
-    playAnswerFeedback(isEasyMode ? currentQ.word : null, "correct", 1800, () => {
+    playAnswerFeedback(isEasyMode ? currentQ.word : null, "correct", ANSWER_REVEAL_MS, () => {
       comboBadge.classList.remove("show");
       nextQuestion();
     });
@@ -1304,12 +1317,13 @@ function loseLife(timedOut) {
   dropZone.className = "drop-zone wrong";
   const shake = dropZone.getAnimations().find(animation => animation.animationName === "shake");
   if (shake) shake.currentTime = 0;
-  if (timedOut) dropZone.textContent = "⏰";
-
-  if (lives === 0) {
+  if (timedOut) {
+    const question = currentQuestions[currentQuestionIndex];
+    revealAnswer(question, dropZone, "timeout");
+    document.getElementById("game-word-meaning").textContent = `時間到 · ${WORD_MEANINGS[question.word]}`;
+    questionTransition = setTimeout(lives === 0 ? showGameOver : nextQuestion, ANSWER_REVEAL_MS);
+  } else if (lives === 0) {
     questionTransition = setTimeout(showGameOver, 550);
-  } else if (timedOut) {
-    questionTransition = setTimeout(nextQuestion, 1200);
   } else {
     questionTransition = setTimeout(() => dropZone.classList.remove("wrong"), 500);
   }

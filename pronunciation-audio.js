@@ -1,6 +1,6 @@
 (() => {
   const accents = { us: "美式", gb: "英式", au: "澳式" };
-  const audioVersions = { phoneme: 18, letter: 4, word: 4 };
+  const audioVersions = { phoneme: 18, letter: 4, word: 5 };
   const preferenceKey = "block_puzzle_accent";
   const choices = document.querySelector(".accent-choice");
   const pageLinks = document.querySelectorAll("a[data-carry-accent]");

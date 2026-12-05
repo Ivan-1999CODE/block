@@ -23,7 +23,7 @@
 
 ## 取自真人錄音的單字
 
-以下 5 個單字使用 Commander Keane 的澳洲英語錄音。剪輯時調整片段起迄與音量，加上淡入淡出後編碼為 MP3。原作與這 5 個衍生音檔均採用 [Creative Commons 姓名標示－相同方式分享 4.0 國際授權](https://creativecommons.org/licenses/by-sa/4.0/)。
+以下單字使用 Commander Keane 的澳洲英語錄音。剪輯時調整片段起迄與音量，加上淡入淡出後編碼為 MP3。原作與衍生音檔均採用 [Creative Commons 姓名標示－相同方式分享 4.0 國際授權](https://creativecommons.org/licenses/by-sa/4.0/)。
 
 | 檔名 | 擷取片段 | Wikimedia Commons 原始錄音 |
 |---|---|---|
@@ -32,6 +32,8 @@
 | `word/odd.mp3` | 從母音起點保留到字尾的 /d/ | [sod](https://commons.wikimedia.org/wiki/File:En-au-sod.ogg) |
 | `word/wool.mp3` | 第一音節 wool | [woolly](https://commons.wikimedia.org/wiki/File:En-au-woolly.ogg) |
 | `word/lake.mp3` | 將字首 /l/ 和 lake 的韻部交叉淡化銜接 | [lid](https://commons.wikimedia.org/wiki/File:En-au-lid.ogg)、[jake](https://commons.wikimedia.org/wiki/File:En-au-jake.ogg) |
+| `word/if.mp3` | 短語開頭的 if | [if it's all the same](https://commons.wikimedia.org/wiki/File:En-au-if_it%27s_all_the_same.ogg) |
+| `word/shop.mp3` | 複合字後半的 shop | [tuck shop](https://commons.wikimedia.org/wiki/File:En-au-tuck_shop.ogg) |
 
 ## 字母 Q 的名稱
 
@@ -40,6 +42,8 @@
 ## 合成的單字、字母名稱與其他音素
 
 除上述真人錄音與三種口音共用的子音示範外，澳洲英語音檔由 Data Craftsman 的 `en_AU-librivox-medium` 模型合成。主要聲線 Banjo 的訓練錄音來自 LibriVox 志工 Timothy Ferguson。`word/argue.mp3` 使用 LibriVox 朗讀者 Algy Pug 的聲線。教學音檔經過片段擷取、音量調整及 MP3 編碼。[模型與語音示例](https://huggingface.co/DataCraftsmanAustralia/piper-en_AU-librivox-medium)
+
+`word/leaf.mp3` 以 Timothy Ferguson 聲線按音素合成，保留一次發音。`word/they.mp3` 將同模型的 this 字首 /ð/ 與 day 的母音交叉淡化銜接。
 
 Data Craftsman 以 Creative Commons 姓名標示 4.0 國際授權釋出模型。基礎模型 `en_GB-jenny_dioco-medium` 使用 Jenny（Dioco）錄製的 Jenny TTS 資料集。[模型授權](https://creativecommons.org/licenses/by/4.0/) · [作者完整署名與資料來源](https://huggingface.co/DataCraftsmanAustralia/piper-en_AU-librivox-medium/blob/main/ATTRIBUTION.md) · [Jenny TTS 資料集](https://github.com/dioco-group/jenny-tts-dataset)
 
