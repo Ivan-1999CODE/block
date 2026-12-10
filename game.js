@@ -52,8 +52,8 @@ const WORD_DATABASE = {
     { word: "octopus", missing: "o", vowel: "o", pattern: "VC", clue: ["", "ctopus"] },
     // u /ʌ/
     { word: "cup", missing: "u", vowel: "u", pattern: "CVC", clue: ["c", "p"] },
-    { word: "sun", missing: "u", vowel: "u", pattern: "CVC", clue: ["s", "n"], homophones: ["son"], extraDistractors: ["oo"] },
-    { word: "bus", missing: "u", vowel: "u", pattern: "CVC", clue: ["b", "s"], homophones: ["bas"], extraDistractors: ["oo"] },
+    { word: "sun", missing: "u", vowel: "u", pattern: "CVC", clue: ["s", "n"], homophones: ["son"] },
+    { word: "bus", missing: "u", vowel: "u", pattern: "CVC", clue: ["b", "s"], homophones: ["bas"] },
     { word: "cut", missing: "u", vowel: "u", pattern: "CVC", clue: ["c", "t"] },
     { word: "mud", missing: "u", vowel: "u", pattern: "CVC", clue: ["m", "d"] },
     { word: "up",  missing: "u", vowel: "u", pattern: "VC",  clue: ["", "p"] },
