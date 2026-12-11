@@ -52,8 +52,8 @@ const WORD_DATABASE = {
     { word: "octopus", missing: "o", vowel: "o", pattern: "VC", clue: ["", "ctopus"] },
     // u /ʌ/
     { word: "cup", missing: "u", vowel: "u", pattern: "CVC", clue: ["c", "p"] },
-    { word: "sun", missing: "u", vowel: "u", pattern: "CVC", clue: ["s", "n"], homophones: ["son"] },
-    { word: "bus", missing: "u", vowel: "u", pattern: "CVC", clue: ["b", "s"], homophones: ["bas"] },
+    { word: "sun", missing: "u", vowel: "u", pattern: "CVC", clue: ["s", "n"] },
+    { word: "bus", missing: "u", vowel: "u", pattern: "CVC", clue: ["b", "s"] },
     { word: "cut", missing: "u", vowel: "u", pattern: "CVC", clue: ["c", "t"] },
     { word: "mud", missing: "u", vowel: "u", pattern: "CVC", clue: ["m", "d"] },
     { word: "up",  missing: "u", vowel: "u", pattern: "VC",  clue: ["", "p"] },
@@ -1216,10 +1216,11 @@ function loadQuestion() {
   }, 1000);
 }
 
-// 產生選項積木 (含混淆字母)
-function generateOptions(question) {
-  const container = document.getElementById("options-container");
-  container.innerHTML = "";
+function questionOptions(question) {
+  if (currentCategory === "short_vowels") {
+    // 短母音固定提供五個字母，中文提示能區分 sun 和 son 這類同音字。
+    return Object.keys(PHONICS_DATA.short_vowels.sounds);
+  }
 
   const spellings = [...new Set(gamePool.map(word => word.missing))];
   const options = [question.missing];
@@ -1232,9 +1233,15 @@ function generateOptions(question) {
     usedSpellings.add(spelling);
     if (options.length === OPTIONS_PER_QUESTION) break;
   }
+  return options;
+}
 
-  // 渲染積木
-  shuffleArray(options).forEach((letter) => {
+// 產生選項積木 (含混淆字母)
+function generateOptions(question) {
+  const container = document.getElementById("options-container");
+  container.innerHTML = "";
+
+  shuffleArray(questionOptions(question)).forEach((letter) => {
     const block = document.createElement("button");
     block.type = "button";
     block.className = "block";
